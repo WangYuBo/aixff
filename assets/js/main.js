@@ -1,4 +1,4 @@
-/* 2026 AI International Film Festival — aixff.org */
+/* 2026 AI国际影展 · 第一届AI国际电影节 (温哥华) — aixff.org */
 (function () {
   "use strict";
 
@@ -19,8 +19,8 @@
     var pageTitle = document.body.getAttribute(toEn ? "data-title-en" : "data-title-zh");
     document.title = pageTitle
       || (toEn
-        ? "2026 AI International Film Festival"
-        : "2026 AI国际影展 · AI International Film Festival");
+        ? "2026 AI International Film Festival · The 1st AI International Film Festival (Vancouver)"
+        : "2026 AI国际影展 · 第一届AI国际电影节 (温哥华)");
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* private mode */ }
   }
 

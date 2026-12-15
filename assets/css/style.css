@@ -1,5 +1,5 @@
 /* ============================================================
-   2026 AI International Film Festival — aixff.org
+   2026 AI国际影展 · 第一届AI国际电影节 (温哥华) — aixff.org
    Design system: "latent film strip" — cinematic dark ground,
    cinnabar accent, champagne gold for honors, serif CJK display.
    ============================================================ */
@@ -120,10 +120,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .nav-inner { display: flex; align-items: center; gap: 24px; height: var(--nav-h); }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
-  color: var(--paper); font-family: var(--serif); font-weight: 700; font-size: 1.05rem;
+  color: var(--paper); font-family: var(--serif);
   white-space: nowrap;
 }
 .brand:hover { text-decoration: none; }
+.brand-stack { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-main { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 1.05rem; }
+.brand-alt { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; color: var(--gold); }
 .brand-mark { color: var(--red-hi); font-size: 0.8rem; }
 .brand-year { color: var(--gold); font-size: 0.8rem; font-family: var(--sans); letter-spacing: 0.1em; }
 
@@ -172,7 +175,7 @@ body.nav-open .nav-burger span:last-child { transform: translateY(-3.5px) rotate
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: calc(var(--nav-h) + 48px) 0 40px;
+  padding: calc(var(--nav-h) + 48px) 0 150px;
   overflow: hidden;
   background:
     radial-gradient(1100px 500px at 78% -10%, rgba(176, 58, 46, 0.16), transparent 60%),
@@ -197,12 +200,22 @@ body.nav-open .nav-burger span:last-child { transform: translateY(-3.5px) rotate
 .hero-title {
   font-family: var(--serif);
   font-weight: 900;
-  font-size: clamp(2.4rem, 7.4vw, 5rem);
+  font-size: clamp(2.1rem, 6vw, 4.2rem);
   line-height: 1.14;
   margin: 0 0 10px;
   letter-spacing: 0.02em;
 }
 .hero-title em { font-style: normal; color: var(--red-hi); }
+.hero-title-alt {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: var(--gold);
+}
 .hero-sub {
   font-size: clamp(1rem, 2.2vw, 1.3rem);
   color: var(--muted);
@@ -224,7 +237,15 @@ body.nav-open .nav-burger span:last-child { transform: translateY(-3.5px) rotate
   letter-spacing: 0.14em;
 }
 
-.hero-meta { display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 0 0 40px; }
+.hero-metas { display: grid; gap: 8px; margin: 0 0 34px; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; margin: 0; }
+.hm-event {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+}
 .hm-item { display: inline-flex; align-items: baseline; gap: 10px; font-size: 0.95rem; }
 .hm-item b {
   font-family: var(--sans); font-weight: 500; font-size: 0.78rem;
@@ -353,7 +374,7 @@ body[data-page]:not([data-page="home"]) main > .section:first-child {
 }
 
 /* ---------- Hero load sequence (single orchestrated moment) ---------- */
-.hero-kicker, .hero-title, .hero-sub, .hero-theme, .hero-theme-cn, .hero-meta, .hero-cta, .filmstrip {
+.hero-kicker, .hero-title, .hero-sub, .hero-theme, .hero-theme-cn, .hero-metas, .hero-cta, .filmstrip {
   animation: rise-in 0.9s var(--ease) both;
 }
 .hero-kicker { animation-delay: 0.05s; }
@@ -361,7 +382,7 @@ body[data-page]:not([data-page="home"]) main > .section:first-child {
 .hero-sub { animation-delay: 0.24s; }
 .hero-theme { animation-delay: 0.34s; }
 .hero-theme-cn { animation-delay: 0.42s; }
-.hero-meta { animation-delay: 0.52s; }
+.hero-metas { animation-delay: 0.52s; }
 .hero-cta { animation-delay: 0.62s; }
 .filmstrip { animation-delay: 0.8s; }
 
@@ -681,11 +702,17 @@ body[data-page]:not([data-page="home"]) main > .section:first-child {
   .footer-phones { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 640px) {
+  .brand-main, .brand-alt { font-size: 0.72rem; }
+  .brand-alt { white-space: normal; max-width: 175px; line-height: 1.2; }
+}
+
 @media (max-width: 520px) {
   .tl-item { grid-template-columns: 1fr; gap: 6px; padding-bottom: 30px; }
   .tl-line { display: none; }
   .org-list > div, .accounts .org-list > div { grid-template-columns: 1fr; gap: 4px; }
   .brand-year { display: none; }
+  .nav-inner { gap: 12px; }
   .hero-cta { display: grid; grid-template-columns: 1fr; }
   .hero-cta .btn { width: 100%; }
   .section-nav { gap: 8px; }
